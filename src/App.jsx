@@ -3,7 +3,8 @@ function App() {
   return (
     <main>
       <h1>Sentencje</h1>
-      <p>Pierwsza strona w React.</p>
+      <Sentencja />
+      <Sentencja />
     </main>
   );
 }
