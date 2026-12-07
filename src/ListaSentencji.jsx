@@ -1,21 +1,19 @@
-import { useState } from 'react';
+import Sentencja from './Sentencja.jsx';
 
-function Sentencja({ tekst, autor }) {
-  const [ulubiona, setUlubiona] = useState(false);
-
-  function przelacz() {
-    setUlubiona(!ulubiona);
-  }
-
+function ListaSentencji({ lista, onUsun }) {
   return (
-    <article className="sentencja">
-      <p>{tekst}</p>
-      {autor && <p className="autor"> — {autor}</p>}
-      <button onClick={przelacz}>
-        {ulubiona ? '★ ulubiona' : '☆ dodaj do ulubionych'}
-      </button>
-    </article>
+    <section>
+      <p>Liczba sentencji: {lista.length}</p>
+      {lista.map((s) => (
+        <Sentencja
+          key={s.id}
+          tekst={s.tekst}
+          autor={s.autor}
+          onUsun={() => onUsun(s.id)}
+        />
+      ))}
+    </section>
   );
 }
 
-export default Sentencja;
+export default ListaSentencji;
